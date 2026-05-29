@@ -53,7 +53,7 @@ load_dotenv(override=True)
 
 # OpenAI接口的base_url必须带"v1"，SDK不会自动补上"v1"，没有会出错
 base_url = os.getenv("OPENAI_BASE_URL") or "http://localhost:11434/v1"
-client = OpenAI(base_url=base_url, api_key="ollama")
+client = OpenAI(base_url=base_url, api_key=os.getenv("OPENAI_API_KEY") or "ollama",)
 MODEL = os.getenv("MODEL_ID", "qwen3.6")
 
 SYSTEM = f"You are a coding agent at {os.getcwd()}. Use bash to solve tasks. Act, don't explain."

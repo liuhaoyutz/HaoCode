@@ -41,7 +41,7 @@ load_dotenv(override=True)
 
 # ========== 配置本地 Ollama（OpenAI SDK）==========
 base_url = os.getenv("OPENAI_BASE_URL") or "http://localhost:11434/v1"
-client = OpenAI(base_url=base_url, api_key="ollama")
+client = OpenAI(base_url=base_url, api_key=os.getenv("OPENAI_API_KEY") or "ollama")
 MODEL = os.getenv("MODEL_ID", "qwen3.6")
 WORKDIR = Path.cwd()
 
