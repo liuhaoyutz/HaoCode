@@ -219,3 +219,13 @@ __marimo__/
 
 .claude
 .vscode
+.tasks
+.github
+.mailboxes
+.memory
+.mypy_cache
+.scheduled_tasks.json
+.task_outputs
+.transcripts
+.worktrees
+

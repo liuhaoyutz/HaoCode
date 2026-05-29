@@ -1972,11 +1972,11 @@ def build_user_content(results: list[dict]) -> list:
 
 
 def inject_background_notifications(messages: list):
-    """注入后台任务通知"""
+    """注入后台任务通知（作为 user 消息）"""
     notes = collect_background_results()
     if notes:
-        # 修复：确保格式正确
-        content = [{"type": "text", "text": note} for note in notes]
+        # 后台通知作为 user 消息注入，不是 tool 消息
+        content = "\n\n".join(notes)
         messages.append({"role": "user", "content": content})
 
 
@@ -2000,6 +2000,7 @@ def agent_loop(messages: list, context: dict):
             messages.append({"role": "user", "content": f"[Scheduled] {job.prompt}"})
             print(f"  \033[35m[cron inject] {job.prompt[:60]}\033[0m")
 
+        # 注意：后台通知应该作为 user 消息注入，而不是 tool 消息
         inject_background_notifications(messages)
 
         if rounds_since_todo >= 3:
@@ -2037,13 +2038,19 @@ def agent_loop(messages: list, context: dict):
 
         max_tokens = DEFAULT_MAX_TOKENS
         state.has_escalated = False
+        
+        # 添加 assistant 消息
         messages.append(choice.message.model_dump(mode="json"))
+        
         if not has_tool_use(choice):
             trigger_hooks("Stop", messages)
             return
 
-        results = []
+        # ⭐ 关键修复：处理工具调用，必须按照 API 要求的格式
+        # 格式：assistant (with tool_calls) → tool (响应) → assistant
+        tool_results = []
         compacted_now = False
+        
         for tool_call in choice.message.tool_calls:
             tool_name = tool_call.function.name
             arguments = json.loads(tool_call.function.arguments)
@@ -2055,16 +2062,17 @@ def agent_loop(messages: list, context: dict):
                 compacted_now = True
                 break
 
-            # 权限检查（OpenAI 格式）
+            # 权限检查
             blocked = trigger_hooks("PreToolUse", tool_name, arguments)
             if blocked:
-                results.append({
+                tool_results.append({
                     "role": "tool",
                     "tool_call_id": tool_call.id,
                     "content": str(blocked)
                 })
                 continue
 
+            # 后台任务判断
             if should_run_background(tool_name, arguments):
                 class Block:
                     pass
@@ -2074,13 +2082,14 @@ def agent_loop(messages: list, context: dict):
                 block.input = arguments
                 bg_id = start_background_task(block, handlers)
                 output = f"[Background task {bg_id} started] Result will arrive as a task_notification."
-                results.append({
+                tool_results.append({
                     "role": "tool",
                     "tool_call_id": tool_call.id,
                     "content": output
                 })
                 continue
 
+            # 正常执行工具
             handler = handlers.get(tool_name)
             output = call_tool_handler(handler, arguments, tool_name)
             print(f"   Output: {str(output)[:300]}")
@@ -2090,7 +2099,8 @@ def agent_loop(messages: list, context: dict):
             else:
                 rounds_since_todo += 1
 
-            results.append({
+            # ⭐ 关键：使用 tool 角色，而不是 user
+            tool_results.append({
                 "role": "tool",
                 "tool_call_id": tool_call.id,
                 "content": output
@@ -2099,38 +2109,9 @@ def agent_loop(messages: list, context: dict):
         if compacted_now:
             continue
 
-        # ⭐ 关键修复：构建正确的 user content
-        if results:
-            user_content = []
-            
-            # 添加后台通知
-            for note in collect_background_results():
-                user_content.append({"type": "text", "text": note})
-            
-            # 添加工具结果
-            for result in results:
-                if isinstance(result, dict):
-                    if "role" in result and result["role"] == "tool":
-                        # 已经在正确的格式
-                        user_content.append({
-                            "type": "text",
-                            "text": result.get("content", "")
-                        })
-                    elif "content" in result:
-                        user_content.append({
-                            "type": "text",
-                            "text": result["content"]
-                        })
-                    else:
-                        user_content.append({
-                            "type": "text",
-                            "text": str(result)
-                        })
-                elif isinstance(result, str):
-                    user_content.append({"type": "text", "text": result})
-            
-            if user_content:
-                messages.append({"role": "user", "content": user_content})
+        # ⭐ 关键：添加所有 tool 消息
+        if tool_results:
+            messages.extend(tool_results)
 
 def print_last_assistant(messages: list):
     for msg in reversed(messages):
