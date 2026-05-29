@@ -1,0 +1,35 @@
+# s13：后台任务
+
+## 教学内容
+
+异步运行慢操作而不阻塞智能体循环。构建、测试和安装操作在后台线程中运行，智能体可以继续工作。
+
+## 核心设计：后台执行
+
+```
+智能体循环
+  │
+  ├── 应该在后台运行吗？
+  │     ├── run_in_background=true → 是
+  │     └── 匹配慢关键词（install, build, test, deploy）→ 是
+  │
+  ├── 启动后台线程
+  │     └── Worker：执行命令，保存结果
+  │
+  ├── 返回占位符："[Background task bg_0001 started]"
+  │
+  └── （下一轮）
+        │
+        ├── collect_background_results()
+        │     └── 注入："<task_notification> bg_0001 完成：...</task_notification>"
+        │
+        ▼
+      智能体看到通知，继续工作
+```
+
+## 设计决策
+
+- **自动检测，而非仅手动选择**：慢关键词（`install`、`build`、`test`、`deploy`、`compile`、`docker build`、`pip install` 等）自动触发后台执行。智能体并不总是知道需要这样做。
+- **线程安全的结果收集**：`background_lock` 保护共享的 `background_tasks` 和 `background_results` 字典。
+- **结果以结构化通知形式送达**：`<task_notification>` XML 块包含 task_id、状态和摘要。模型可以可靠地解析这些信息。
+- **后台任务不中断当前工作**：结果等待到下一轮消息构建时才出现。智能体永远不会收到中途通知。

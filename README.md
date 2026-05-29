@@ -2,6 +2,8 @@
 
 A step-by-step guide to building an AI coding agent from scratch. 20 progressive modules, each adding one capability, culminating in a full-featured agent system.
 
+> **Acknowledgments**: This project is based on [learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) by shareAI-lab. Huge thanks to the original authors for their excellent work!
+
 ## Quick Start
 
 ```bash
@@ -106,6 +108,10 @@ Each module is self-contained and can be studied independently. Each builds on t
 - **Progressive complexity**. Early modules are ~100 lines. Later modules reach ~2000 lines as features accumulate.
 - **No frameworks**. The only dependencies are the LLM SDKs and `python-dotenv`. Everything else — task system, cron parser, MessageBus, MCP client — is built from scratch.
 - **Small, focused tools**. Tools do one thing. Complexity lives in composition (the agent loop), not in individual tools.
+
+## References
+
+- [learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) — The original project that inspired HaoCode
 
 ## License
 
