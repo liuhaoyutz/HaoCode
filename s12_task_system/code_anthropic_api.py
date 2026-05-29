@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s12_task_system_ollama.py - Task System with Ollama + Anthropic API
+Task System with Anthropic API
 
 任务管理系统：创建、跟踪和管理带依赖关系的任务。
 
@@ -11,13 +11,6 @@ Features:
   + Task claiming (pending → in_progress)
   + Task completion with auto-unblock downstream tasks
   + 5 new tools: create_task, list_tasks, get_task, claim_task, complete_task
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s12_task_system_ollama.py
-
-    # Optional: .env with ANTHROPIC_BASE_URL=http://localhost:11434
 """
 
 import os
@@ -44,7 +37,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 if base_url.endswith("/v1"):
     base_url = base_url[:-3]
@@ -559,7 +551,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s12: Task System with Ollama + Anthropic API")
+    print("s12: Task System with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

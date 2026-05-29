@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s06_subagent_ollama.py - Subagent with Ollama + Anthropic API
+Subagent with Anthropic API
 
 子代理机制：父代理可以委派子任务给子代理，子代理拥有全新的上下文，
 只返回最终结果摘要，中间过程全部丢弃。
@@ -11,13 +11,6 @@ Features:
   + Subagent cannot spawn sub-subagents (no task tool)
   + Safety limit: 30 turns per subagent
   + Nag reminder for todo updates
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s06_subagent_ollama.py
-
-    # Optional: .env with ANTHROPIC_BASE_URL=http://localhost:11434
 """
 
 import os
@@ -40,7 +33,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 # 移除可能误加的 /v1 后缀
 if base_url.endswith("/v1"):
@@ -651,7 +643,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s06: Subagent with Ollama + Anthropic API")
+    print("s06: Subagent with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

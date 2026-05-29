@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s12_task_system_ollama_openai.py - Task System with Ollama + OpenAI SDK
+Task System with OpenAI SDK
 
 任务管理系统：创建、跟踪和管理带依赖关系的任务。
 
@@ -11,13 +11,6 @@ Features:
   + Task claiming (pending → in_progress)
   + Task completion with auto-unblock downstream tasks
   + 5 new tools: create_task, list_tasks, get_task, claim_task, complete_task
-
-Usage:
-    pip install openai python-dotenv
-    ollama pull qwen3.6
-    python s12_task_system_ollama_openai.py
-
-    # Optional: .env with OPENAI_BASE_URL=http://localhost:11434/v1
 """
 
 import json
@@ -43,7 +36,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（OpenAI SDK）==========
 base_url = os.getenv("OPENAI_BASE_URL") or "http://localhost:11434/v1"
 client = OpenAI(base_url=base_url, api_key=os.getenv("OPENAI_API_KEY") or "ollama")
 MODEL = os.getenv("MODEL_ID", "qwen3.6")
@@ -575,7 +567,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s12: Task System with Ollama + OpenAI SDK")
+    print("s12: Task System with OpenAI SDK")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

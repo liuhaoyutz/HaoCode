@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s18_worktree_isolation_ollama.py - Worktree Isolation with Ollama + Anthropic API
+Worktree Isolation with Anthropic API
 
 Git worktree 隔离系统：每个任务拥有独立的代码工作区。
 
@@ -14,11 +14,6 @@ Features:
   + Teammate worktree cwd: auto-switch directory on task claim
   + 3 new Lead tools: create_worktree, remove_worktree, keep_worktree
   + Event logging: .worktrees/events.jsonl
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s18_worktree_isolation_ollama.py
 """
 
 import os
@@ -47,7 +42,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 if base_url.endswith("/v1"):
     base_url = base_url[:-3]
@@ -1110,7 +1104,7 @@ def agent_loop(messages: list, context: dict) -> dict:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s18: Worktree Isolation with Ollama + Anthropic API")
+    print("s18: Worktree Isolation with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

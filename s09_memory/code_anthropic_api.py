@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s09_memory_ollama.py - Memory System with Ollama + Anthropic API (WORKING)
+Memory System with Anthropic API
 
 修复内容：
   + 修复记忆提取触发条件
@@ -31,7 +31,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama ==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 if base_url.endswith("/v1"):
     base_url = base_url[:-3]
@@ -812,7 +811,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s09: Memory System with Ollama + Anthropic API (WORKING)")
+    print("s09: Memory System with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

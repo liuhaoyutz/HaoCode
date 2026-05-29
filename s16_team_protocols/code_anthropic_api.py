@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s16_team_protocols_ollama.py - Team Protocols with Ollama + Anthropic API
+Team Protocols with Anthropic API
 
 团队协议系统：支持请求-响应协议、状态机管理、队友空闲等待。
 
@@ -11,11 +11,6 @@ Features:
   + Lead tools: request_shutdown, request_plan, review_plan
   + Teammate tool: submit_plan
   + Teammate idle loop: waits for inbox messages instead of exiting
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s16_team_protocols_ollama.py
 """
 
 import os
@@ -44,7 +39,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 if base_url.endswith("/v1"):
     base_url = base_url[:-3]
@@ -918,7 +912,7 @@ def agent_loop(messages: list, context: dict) -> dict:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s16: Team Protocols with Ollama + Anthropic API")
+    print("s16: Team Protocols with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

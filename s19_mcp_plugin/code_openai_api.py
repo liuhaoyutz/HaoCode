@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s19_mcp_tools_ollama_openai.py - MCP Tools with Ollama + OpenAI SDK
+MCP Tools with OpenAI SDK
 
 MCP (Model Context Protocol) 插件系统：动态发现和调用外部工具。
 
@@ -12,11 +12,6 @@ Features:
   + Tool naming: mcp__{server}__{tool}
   + Dynamic tool pool assembly
   + Mock MCP servers: docs, deploy
-
-Usage:
-    pip install openai python-dotenv
-    ollama pull qwen3.6
-    python s19_mcp_tools_ollama_openai.py
 """
 
 import json
@@ -44,7 +39,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（OpenAI SDK）==========
 base_url = os.getenv("OPENAI_BASE_URL") or "http://localhost:11434/v1"
 client = OpenAI(base_url=base_url, api_key=os.getenv("OPENAI_API_KEY") or "ollama")
 MODEL = os.getenv("MODEL_ID", "qwen3.6")
@@ -1351,7 +1345,7 @@ def get_system_prompt(context: dict) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s19: MCP Tools with Ollama + OpenAI SDK")
+    print("s19: MCP Tools with OpenAI SDK")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

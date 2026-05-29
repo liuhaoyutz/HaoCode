@@ -1,17 +1,12 @@
 #!/usr/bin/env python3
 """
-s11_error_recovery_ollama.py - Error Recovery with Ollama + Anthropic API
+Error Recovery with Anthropic API
 
 三层错误恢复系统：
   Path 1: max_tokens -> escalate 8K->64K, then continuation prompt (max 3)
   Path 2: prompt_too_long -> reactive compact -> retry (once)
   Path 3: 429/529 -> exponential backoff with jitter (max 10),
             fallback model on consecutive 529
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s11_error_recovery_ollama.py
 """
 
 import os
@@ -37,7 +32,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 if base_url.endswith("/v1"):
     base_url = base_url[:-3]
@@ -971,7 +965,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s11: Error Recovery with Ollama + Anthropic API")
+    print("s11: Error Recovery with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Primary Model: {PRIMARY_MODEL}")
     print(f"Fallback Model: {FALLBACK_MODEL or '(not configured)'}")

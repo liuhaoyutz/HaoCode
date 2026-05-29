@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s19_mcp_tools_ollama.py - MCP Tools with Ollama + Anthropic API
+MCP Tools with Anthropic API
 
 MCP (Model Context Protocol) 插件系统：动态发现和调用外部工具。
 
@@ -12,11 +12,6 @@ Features:
   + Tool naming: mcp__{server}__{tool}
   + Dynamic tool pool assembly
   + Mock MCP servers: docs, deploy
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s19_mcp_tools_ollama.py
 """
 
 import os
@@ -45,7 +40,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 if base_url.endswith("/v1"):
     base_url = base_url[:-3]
@@ -1117,7 +1111,7 @@ def get_system_prompt(context: dict) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s19: MCP Tools with Ollama + Anthropic API")
+    print("s19: MCP Tools with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

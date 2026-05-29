@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s15_agent_teams_ollama.py - Agent Teams with Ollama + Anthropic API
+Agent Teams with Anthropic API
 
 多 Agent 协作系统：主 Agent 可以创建子 Agent（队友）并行处理任务。
 
@@ -10,11 +10,6 @@ Features:
   + Teammate runs own simplified agent loop (bash, read, write, send_message)
   + Lead tools: spawn_teammate, send_message, check_inbox
   + Teammate results automatically injected into lead's inbox
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s15_agent_teams_ollama.py
 """
 
 import os
@@ -43,7 +38,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 if base_url.endswith("/v1"):
     base_url = base_url[:-3]
@@ -943,7 +937,7 @@ def agent_loop(messages: list, context: dict) -> dict:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s15: Agent Teams with Ollama + Anthropic API")
+    print("s15: Agent Teams with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

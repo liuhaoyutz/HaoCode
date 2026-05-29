@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s17_autonomous_agents_ollama.py - Autonomous Agents with Ollama + Anthropic API
+Autonomous Agents with Anthropic API
 
 自主 Agent 系统：任务板自动认领 + WORK/IDLE 生命周期管理。
 
@@ -11,11 +11,6 @@ Features:
   + Teammate lifecycle: WORK → IDLE → SHUTDOWN
   + Teammate tools: + list_tasks, claim_task, complete_task (8 tools)
   + Identity re-injection after context compression
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s17_autonomous_agents_ollama.py
 """
 
 import os
@@ -44,7 +39,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 if base_url.endswith("/v1"):
     base_url = base_url[:-3]
@@ -921,7 +915,7 @@ def agent_loop(messages: list, context: dict) -> dict:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s17: Autonomous Agents with Ollama + Anthropic API")
+    print("s17: Autonomous Agents with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

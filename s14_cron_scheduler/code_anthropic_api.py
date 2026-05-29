@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s14_cron_scheduler_ollama.py - Cron Scheduler with Ollama + Anthropic API
+Cron Scheduler with Anthropic API
 
 定时任务调度系统：支持 cron 表达式，持久化存储，自动唤醒执行。
 
@@ -11,11 +11,6 @@ Features:
   + Queue-based job delivery with thread-safe operations
   + Auto-wake agent when cron jobs are ready
   + 3 new tools: schedule_cron, list_crons, cancel_cron
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s14_cron_scheduler_ollama.py
 """
 
 import os
@@ -44,7 +39,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 if base_url.endswith("/v1"):
     base_url = base_url[:-3]
@@ -848,7 +842,7 @@ def queue_processor_loop():
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s14: Cron Scheduler with Ollama + Anthropic API")
+    print("s14: Cron Scheduler with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

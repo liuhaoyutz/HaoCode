@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s06_subagent_ollama_openai.py - Subagent with Ollama + OpenAI SDK
+Subagent with OpenAI SDK
 
 子代理机制：父代理可以委派子任务给子代理，子代理拥有全新的上下文，
 只返回最终结果摘要，中间过程全部丢弃。
@@ -11,13 +11,6 @@ Features:
   + Subagent cannot spawn sub-subagents (no task tool)
   + Safety limit: 30 turns per subagent
   + Nag reminder for todo updates
-
-Usage:
-    pip install openai python-dotenv
-    ollama pull qwen3.6
-    python s06_subagent_ollama_openai.py
-
-    # Optional: .env with OPENAI_BASE_URL=http://localhost:11434/v1
 """
 
 import json
@@ -40,7 +33,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（OpenAI SDK）==========
 # OpenAI接口的base_url必须带"v1"，SDK不会自动补上
 base_url = os.getenv("OPENAI_BASE_URL") or "http://localhost:11434/v1"
 client = OpenAI(base_url=base_url, api_key=os.getenv("OPENAI_API_KEY") or "ollama")
@@ -718,7 +710,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s06: Subagent with Ollama + OpenAI SDK")
+    print("s06: Subagent with OpenAI SDK")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

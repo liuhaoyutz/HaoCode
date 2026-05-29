@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s04_hooks_ollama.py - Hook System with Ollama + Anthropic API
+Hook System with Anthropic API
 
 将横切关注点（权限检查、日志、统计）从主循环中抽离到钩子系统。
 
@@ -36,13 +36,6 @@ Hook System Architecture:
                                           └───────┬──────────┘
                                                   │
                                           results ──▶ back to messages
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s04_hooks_ollama.py
-
-    # Optional: .env with ANTHROPIC_BASE_URL=http://localhost:11434
 """
 
 import os
@@ -65,7 +58,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 # 移除可能误加的 /v1 后缀
 if base_url.endswith("/v1"):
@@ -482,7 +474,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s04: Hook System with Ollama + Anthropic API")
+    print("s04: Hook System with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

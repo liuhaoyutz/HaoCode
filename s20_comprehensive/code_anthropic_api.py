@@ -1,17 +1,12 @@
 #!/usr/bin/env python3
 """
-s20_comprehensive_ollama.py - Comprehensive Agent with Ollama + Anthropic API
+Comprehensive Agent with Anthropic API
 
 完整的 Agent 系统，整合所有教学组件：
   + Task System, Worktree Isolation, Skill Loading, Hook System
   + Subagent, Context Compaction, Error Recovery, Background Tasks
   + Cron Scheduler, Team Communication, Protocols, Autonomous Agents
   + MCP Plugin System
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s20_comprehensive_ollama.py
 """
 
 import os
@@ -40,7 +35,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 if base_url.endswith("/v1"):
     base_url = base_url[:-3]
@@ -1835,7 +1829,7 @@ def cron_autorun_loop(history: list, context: dict):
 if __name__ == "__main__":
     CLI_ACTIVE = True
     print("=" * 70)
-    print("s20: Comprehensive Agent with Ollama + Anthropic API")
+    print("s20: Comprehensive Agent with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

@@ -1,17 +1,12 @@
 #!/usr/bin/env python3
 """
-s20_comprehensive_ollama_openai.py - Comprehensive Agent with Ollama + OpenAI SDK
+Comprehensive Agent with OpenAI SDK
 
 完整的 Agent 系统，整合所有教学组件：
   + Task System, Worktree Isolation, Skill Loading, Hook System
   + Subagent, Context Compaction, Error Recovery, Background Tasks
   + Cron Scheduler, Team Communication, Protocols, Autonomous Agents
   + MCP Plugin System
-
-Usage:
-    pip install openai python-dotenv
-    ollama pull qwen3.6
-    python s20_comprehensive_ollama_openai.py
 """
 
 import json
@@ -40,7 +35,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（OpenAI SDK）==========
 base_url = os.getenv("OPENAI_BASE_URL") or "http://localhost:11434/v1"
 client = OpenAI(base_url=base_url, api_key=os.getenv("OPENAI_API_KEY") or "ollama")
 MODEL = os.getenv("MODEL_ID", "qwen3.6")
@@ -2145,7 +2139,7 @@ def cron_autorun_loop(history: list, context: dict):
 if __name__ == "__main__":
     CLI_ACTIVE = True
     print("=" * 70)
-    print("s20: Comprehensive Agent with Ollama + OpenAI SDK")
+    print("s20: Comprehensive Agent with OpenAI SDK")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

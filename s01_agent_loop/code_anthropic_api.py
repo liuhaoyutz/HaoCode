@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s01_agent_loop - Qwen3.6 via Ollama (Anthropic SDK)
+s01_agent_loop - Anthropic SDK
 """
 
 import os
@@ -103,8 +103,8 @@ def agent_loop(messages: list):
 
 
 if __name__ == "__main__":
-    print("s01: Agent Loop (Qwen3.6 via Ollama)")
-    print(f"Ollama URL: {base_url}")
+    print("s01: Agent Loop")
+    print(f"Base URL: {base_url}")
     print(f"Model: {MODEL}")
     print("输入问题，回车发送。输入 q 退出。\n")
 

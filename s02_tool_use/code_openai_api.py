@@ -1,17 +1,4 @@
 #!/usr/bin/env python3
-"""
-s02_tool_use_ollama_openai.py - 多工具 Agent (OpenAI SDK + Ollama)
-
-基于 OpenAI SDK 连接 Ollama 本地模型，实现多工具调用系统。
-支持 bash、read_file、write_file、edit_file、glob 五个工具。
-
-Usage:
-    pip install openai python-dotenv
-    ollama pull qwen3.6
-    python s02_tool_use_ollama_openai.py
-
-    # Optional: .env with OPENAI_BASE_URL=http://localhost:11434/v1
-"""
 
 import json
 import os
@@ -32,7 +19,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（OpenAI SDK）==========
 # OpenAI接口的base_url必须带"v1"，SDK不会自动补上"v1"，没有会出错
 base_url = os.getenv("OPENAI_BASE_URL") or "http://localhost:11434/v1"
 client = OpenAI(base_url=base_url, api_key=os.getenv("OPENAI_API_KEY") or "ollama")
@@ -306,7 +292,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s02: 多工具 Agent (OpenAI SDK + Ollama)")
+    print("s02: 多工具 Agent (OpenAI SDK)")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"工作目录: {WORKDIR}")

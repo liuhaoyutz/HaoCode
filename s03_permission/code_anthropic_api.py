@@ -1,21 +1,14 @@
 #!/usr/bin/env python3
 """
-s03_permission_ollama.py - Permission System with Ollama + Anthropic API
+Permission System with Anthropic API
 
-三层权限检查系统，基于 Ollama 本地模型和 Anthropic SDK。
+三层权限检查系统，基于Anthropic SDK。
 
 Three gates inserted before tool execution:
 
     Gate 1: Hard deny list (rm -rf /, sudo, ...)
     Gate 2: Rule matching (write outside workspace? destructive cmd?)
     Gate 3: User approval (pause and wait for confirmation)
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s03_permission_ollama.py
-
-    # Optional: .env with ANTHROPIC_BASE_URL=http://localhost:11434
 """
 
 import os
@@ -37,7 +30,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 # Anthropic接口的base_url不能带/v1，Anthropic SDK会自动补上/v1
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 # 移除可能误加的 /v1 后缀
@@ -378,7 +370,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s03: Permission System with Ollama + Anthropic API")
+    print("s03: Permission System with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

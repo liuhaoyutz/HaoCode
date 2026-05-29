@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s10_system_prompt_ollama.py - System Prompt with Caching
+System Prompt with Caching
 
 运行时系统提示组装系统，支持动态缓存。
 
@@ -9,13 +9,6 @@ Features:
   + Deterministic caching based on context
   + Real-state detection (memory files, tools, workspace)
   + Conditional section loading
-
-Builds on s09 (memory system). Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s10_system_prompt_ollama.py
-
-    # Optional: .env with ANTHROPIC_BASE_URL=http://localhost:11434
 """
 
 import os
@@ -40,7 +33,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 if base_url.endswith("/v1"):
     base_url = base_url[:-3]

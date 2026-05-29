@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s07_skill_loading_ollama.py - Skill Loading with Ollama + Anthropic API
+Skill Loading with Anthropic API
 
 两层知识注入系统：
   Layer 1 (cheap, always present): SYSTEM prompt includes skill names + one-line descriptions
@@ -12,13 +12,6 @@ Skills directory structure:
     code-review/SKILL.md
     mcp-builder/SKILL.md
     pdf/SKILL.md
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s07_skill_loading_ollama.py
-
-    # Optional: .env with ANTHROPIC_BASE_URL=http://localhost:11434
 """
 
 import os
@@ -41,7 +34,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 # 移除可能误加的 /v1 后缀
 if base_url.endswith("/v1"):
@@ -557,7 +549,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s07: Skill Loading with Ollama + Anthropic API")
+    print("s07: Skill Loading with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

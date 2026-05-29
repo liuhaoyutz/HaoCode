@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s13_background_tasks_ollama.py - Background Tasks with Ollama + Anthropic API
+Background Tasks with Anthropic API
 
 后台任务系统：异步执行耗时操作，不阻塞主对话。
 
@@ -10,13 +10,6 @@ Features:
   + Model explicit control via run_in_background parameter
   + Async result collection and notification injection
   + Thread-safe storage with locks
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s13_background_tasks_ollama.py
-
-    # Optional: .env with ANTHROPIC_BASE_URL=http://localhost:11434
 """
 
 import os
@@ -44,7 +37,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 if base_url.endswith("/v1"):
     base_url = base_url[:-3]
@@ -625,7 +617,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s13: Background Tasks with Ollama + Anthropic API")
+    print("s13: Background Tasks with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

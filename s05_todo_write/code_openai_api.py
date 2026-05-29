@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s05_todo_write_ollama_openai.py - TodoWrite Tool with Ollama + OpenAI SDK
+TodoWrite Tool with OpenAI SDK
 
 在 s04 钩子系统基础上添加任务规划工具和提醒机制。
 
@@ -9,13 +9,6 @@ Changes from s04:
   + Nag reminder (inject reminder after 3 rounds without todo update)
   + SYSTEM prompt includes "plan before execute" guidance
   + rounds_since_todo counter in agent_loop
-
-Usage:
-    pip install openai python-dotenv
-    ollama pull qwen3.6
-    python s05_todo_write_ollama_openai.py
-
-    # Optional: .env with OPENAI_BASE_URL=http://localhost:11434/v1
 """
 
 import json
@@ -38,7 +31,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（OpenAI SDK）==========
 # OpenAI接口的base_url必须带"v1"，SDK不会自动补上"v1"
 base_url = os.getenv("OPENAI_BASE_URL") or "http://localhost:11434/v1"
 client = OpenAI(base_url=base_url, api_key=os.getenv("OPENAI_API_KEY") or "ollama")
@@ -518,7 +510,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s05: TodoWrite Tool with Ollama + OpenAI SDK")
+    print("s05: TodoWrite Tool with OpenAI SDK")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

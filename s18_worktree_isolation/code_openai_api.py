@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s18_worktree_isolation_ollama_openai.py - Worktree Isolation with Ollama + OpenAI SDK
+Worktree Isolation with OpenAI SDK
 
 Git worktree 隔离系统：每个任务拥有独立的代码工作区。
 
@@ -14,11 +14,6 @@ Features:
   + Teammate worktree cwd: auto-switch directory on task claim
   + 3 new Lead tools: create_worktree, remove_worktree, keep_worktree
   + Event logging: .worktrees/events.jsonl
-
-Usage:
-    pip install openai python-dotenv
-    ollama pull qwen3.6
-    python s18_worktree_isolation_ollama_openai.py
 """
 
 import json
@@ -46,7 +41,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（OpenAI SDK）==========
 base_url = os.getenv("OPENAI_BASE_URL") or "http://localhost:11434/v1"
 client = OpenAI(base_url=base_url, api_key=os.getenv("OPENAI_API_KEY") or "ollama")
 MODEL = os.getenv("MODEL_ID", "qwen3.6")
@@ -1309,7 +1303,7 @@ def agent_loop(messages: list, context: dict) -> dict:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s18: Worktree Isolation with Ollama + OpenAI SDK")
+    print("s18: Worktree Isolation with OpenAI SDK")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

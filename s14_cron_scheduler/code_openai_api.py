@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s14_cron_scheduler_ollama_openai.py - Cron Scheduler with Ollama + OpenAI SDK
+Cron Scheduler with OpenAI SDK
 
 定时任务调度系统：支持 cron 表达式，持久化存储，自动唤醒执行。
 
@@ -11,11 +11,6 @@ Features:
   + Queue-based job delivery with thread-safe operations
   + Auto-wake agent when cron jobs are ready
   + 3 new tools: schedule_cron, list_crons, cancel_cron
-
-Usage:
-    pip install openai python-dotenv
-    ollama pull qwen3.6
-    python s14_cron_scheduler_ollama_openai.py
 """
 
 import json
@@ -43,7 +38,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（OpenAI SDK）==========
 base_url = os.getenv("OPENAI_BASE_URL") or "http://localhost:11434/v1"
 client = OpenAI(base_url=base_url, api_key=os.getenv("OPENAI_API_KEY") or "ollama")
 MODEL = os.getenv("MODEL_ID", "qwen3.6")
@@ -958,7 +952,7 @@ def queue_processor_loop():
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s14: Cron Scheduler with Ollama + OpenAI SDK")
+    print("s14: Cron Scheduler with OpenAI SDK")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

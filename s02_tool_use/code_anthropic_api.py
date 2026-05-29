@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
 """
 s02: Tool Use — 在 s01 基础上新增 4 个工具 + 分发映射。
-基于 Ollama 本地模型运行（使用 Anthropic SDK）
-
-运行: python s02_tool_use_ollama.py
-需要: pip install anthropic python-dotenv httpx
-      ollama pull qwen3.6
+使用 Anthropic SDK。
 """
 
 import os
@@ -27,7 +23,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（修改部分）==========
 # Anthropic接口的base_url不能带/v1，Anthropic SDK会自动补上/v1
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 # 移除可能误加的 /v1 后缀
@@ -203,8 +198,8 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("s02: Tool Use — 多工具 Agent (基于 Ollama 本地模型)")
-    print(f"Ollama URL: {base_url}")
+    print("s02: Tool Use — 多工具 Agent")
+    print(f"Base URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"工作目录: {WORKDIR}")
     print("=" * 60)

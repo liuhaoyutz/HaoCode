@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s16_team_protocols_ollama_openai.py - Team Protocols with Ollama + OpenAI SDK
+Team Protocols with OpenAI SDK
 
 团队协议系统：支持请求-响应协议、状态机管理、队友空闲等待。
 
@@ -11,11 +11,6 @@ Features:
   + Lead tools: request_shutdown, request_plan, review_plan
   + Teammate tool: submit_plan
   + Teammate idle loop: waits for inbox messages instead of exiting
-
-Usage:
-    pip install openai python-dotenv
-    ollama pull qwen3.6
-    python s16_team_protocols_ollama_openai.py
 """
 
 import json
@@ -43,7 +38,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（OpenAI SDK）==========
 base_url = os.getenv("OPENAI_BASE_URL") or "http://localhost:11434/v1"
 client = OpenAI(base_url=base_url, api_key=os.getenv("OPENAI_API_KEY") or "ollama")
 MODEL = os.getenv("MODEL_ID", "qwen3.6")
@@ -1138,7 +1132,7 @@ def agent_loop(messages: list, context: dict) -> dict:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s16: Team Protocols with Ollama + OpenAI SDK")
+    print("s16: Team Protocols with OpenAI SDK")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

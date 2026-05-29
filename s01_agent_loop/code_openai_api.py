@@ -1,36 +1,6 @@
 #!/usr/bin/env python3
 """
-s01_agent_loop - Qwen3.6 via Ollama (OpenAI SDK)
-
-Ollama supports the OpenAI-compatible chat completions API,
-not the Anthropic messages API. This uses the OpenAI SDK
-pointed at Ollama's local endpoint.
-
-The entire secret of an AI coding agent in one pattern:
-
-    while stop_reason == "tool_use":
-        response = LLM(messages, tools)
-        execute tools
-        append results
-
-    +----------+      +-------+      +---------+
-    |   User   | ---> |  LLM  | ---> |  Tool   |
-    |  prompt  |      |       |      | execute |
-    +----------+      +---+---+      +----+----+
-       |                  ^               |
-       |                  |   tool_result |
-       |                  +-----+---------+
-       |                    (loop continues)
-
-This is the core loop: feed tool results back to the model
-until the model decides to stop.
-
-Usage:
-    pip install openai python-dotenv
-    ollama pull qwen3.6
-    python s01_agent_loop/code_qwen3.6.py
-
-    # Optional: .env with OPENAI_BASE_URL=http://localhost:11434/v1
+s01_agent_loop (OpenAI SDK)
 """
 
 import json
@@ -123,7 +93,7 @@ def agent_loop(messages: list):
 
 # ── Entry point ──
 if __name__ == "__main__":
-    print("s01: Agent Loop (Qwen3.6 via Ollama)")
+    print("s01: Agent Loop")
     print("输入问题，回车发送。输入 q 退出。\n")
 
     history = []

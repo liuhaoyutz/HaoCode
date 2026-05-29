@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s08_context_compact_ollama.py - Context Compact with Ollama + Anthropic API
+Context Compact with Anthropic API
 
 四层上下文压缩系统：
   L1: snip_compact — trim middle messages when count > 50
@@ -9,13 +9,6 @@ s08_context_compact_ollama.py - Context Compact with Ollama + Anthropic API
   L4: compact_history — LLM full summary (1 API call)
 
   Emergency: reactive_compact — when API returns prompt_too_long
-
-Builds on s07 (skill loading). Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s08_context_compact_ollama.py
-
-    # Optional: .env with ANTHROPIC_BASE_URL=http://localhost:11434
 """
 
 import os
@@ -39,7 +32,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 # 移除可能误加的 /v1 后缀
 if base_url.endswith("/v1"):
@@ -636,7 +628,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s08: Context Compact with Ollama + Anthropic API")
+    print("s08: Context Compact with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

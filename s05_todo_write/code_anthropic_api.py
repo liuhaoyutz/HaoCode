@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s05_todo_write_ollama.py - TodoWrite Tool with Ollama + Anthropic API
+TodoWrite Tool with Anthropic API
 
 在 s04 钩子系统基础上添加任务规划工具和提醒机制。
 
@@ -9,13 +9,6 @@ Changes from s04:
   + Nag reminder (inject reminder after 3 rounds without todo update)
   + SYSTEM prompt includes "plan before execute" guidance
   + rounds_since_todo counter in agent_loop
-
-Usage:
-    pip install anthropic python-dotenv httpx
-    ollama pull qwen3.6
-    python s05_todo_write_ollama.py
-
-    # Optional: .env with ANTHROPIC_BASE_URL=http://localhost:11434
 """
 
 import os
@@ -39,7 +32,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（Anthropic SDK）==========
 base_url = os.getenv("ANTHROPIC_BASE_URL", "http://localhost:11434")
 # 移除可能误加的 /v1 后缀
 if base_url.endswith("/v1"):
@@ -483,7 +475,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s05: TodoWrite Tool with Ollama + Anthropic API")
+    print("s05: TodoWrite Tool with Anthropic API")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

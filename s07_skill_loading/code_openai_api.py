@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s07_skill_loading_ollama_openai.py - Skill Loading with Ollama + OpenAI SDK
+Skill Loading with OpenAI SDK
 
 两层知识注入系统：
   Layer 1 (cheap, always present): SYSTEM prompt includes skill names + one-line descriptions
@@ -12,13 +12,6 @@ Skills directory structure:
     code-review/SKILL.md
     mcp-builder/SKILL.md
     pdf/SKILL.md
-
-Usage:
-    pip install openai python-dotenv
-    ollama pull qwen3.6
-    python s07_skill_loading_ollama_openai.py
-
-    # Optional: .env with OPENAI_BASE_URL=http://localhost:11434/v1
 """
 
 import json
@@ -41,7 +34,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（OpenAI SDK）==========
 base_url = os.getenv("OPENAI_BASE_URL") or "http://localhost:11434/v1"
 client = OpenAI(base_url=base_url, api_key=os.getenv("OPENAI_API_KEY") or "ollama")
 MODEL = os.getenv("MODEL_ID", "qwen3.6")
@@ -760,7 +752,7 @@ def extract_final_response(messages: list) -> str:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s07: Skill Loading with Ollama + OpenAI SDK")
+    print("s07: Skill Loading with OpenAI SDK")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")

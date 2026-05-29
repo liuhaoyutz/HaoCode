@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-s17_autonomous_agents_ollama_openai.py - Autonomous Agents with Ollama + OpenAI SDK
+Autonomous Agents with OpenAI SDK
 
 自主 Agent 系统：任务板自动认领 + WORK/IDLE 生命周期管理。
 
@@ -11,11 +11,6 @@ Features:
   + Teammate lifecycle: WORK → IDLE → SHUTDOWN
   + Teammate tools: + list_tasks, claim_task, complete_task (8 tools)
   + Identity re-injection after context compression
-
-Usage:
-    pip install openai python-dotenv
-    ollama pull qwen3.6
-    python s17_autonomous_agents_ollama_openai.py
 """
 
 import json
@@ -43,7 +38,6 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
-# ========== 配置本地 Ollama（OpenAI SDK）==========
 base_url = os.getenv("OPENAI_BASE_URL") or "http://localhost:11434/v1"
 client = OpenAI(base_url=base_url, api_key=os.getenv("OPENAI_API_KEY") or "ollama")
 MODEL = os.getenv("MODEL_ID", "qwen3.6")
@@ -1117,7 +1111,7 @@ def agent_loop(messages: list, context: dict) -> dict:
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("s17: Autonomous Agents with Ollama + OpenAI SDK")
+    print("s17: Autonomous Agents with OpenAI SDK")
     print(f"API URL: {base_url}")
     print(f"Model: {MODEL}")
     print(f"Working Directory: {WORKDIR}")
