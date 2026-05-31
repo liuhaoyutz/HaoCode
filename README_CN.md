@@ -6,20 +6,42 @@
 
 ## 快速开始
 
+### 使用 Ollama（本地模型）
+
+1. 安装并启动 [Ollama](https://ollama.com/)，然后下载模型：
+
 ```bash
+ollama pull qwen3.6
+```
+
+2. 设置环境变量并运行：
+
+```bash
+export ANTHROPIC_BASE_URL=http://localhost:11434
+export OPENAI_BASE_URL=http://localhost:11434/v1
+export MODEL_ID=qwen3.6
+
 pip install openai anthropic python-dotenv httpx
 
-# 默认：使用本地 Ollama 运行
-python s01_agent_loop/code_openai_api.py
+# Anthropic SDK 变体
+python s01_agent_loop/code_anthropic_api.py
 
-# 或者使用任意兼容 OpenAI 的服务：
+# OpenAI SDK 变体
+python s01_agent_loop/code_openai_api.py
+```
+
+### 使用云端 LLM 服务商
+
+兼容 OpenAI 的服务：
+
+```bash
 export OPENAI_BASE_URL=https://api.deepseek.com
 export OPENAI_API_KEY=your-key
 export MODEL_ID=deepseek-v4-pro
 python s01_agent_loop/code_openai_api.py
 ```
 
-为 Anthropic SDK 变体设置环境变量：
+Anthropic SDK 变体：
 
 ```bash
 export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic

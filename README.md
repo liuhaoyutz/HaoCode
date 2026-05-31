@@ -6,20 +6,42 @@ A step-by-step guide to building an AI coding agent from scratch. 20 progressive
 
 ## Quick Start
 
+### Using Ollama (local model)
+
+1. Install and start [Ollama](https://ollama.com/), then download the model:
+
 ```bash
+ollama pull qwen3.6
+```
+
+2. Set environment variables and run:
+
+```bash
+export ANTHROPIC_BASE_URL=http://localhost:11434
+export OPENAI_BASE_URL=http://localhost:11434/v1
+export MODEL_ID=qwen3.6
+
 pip install openai anthropic python-dotenv httpx
 
-# Default: runs with Ollama on localhost
-python s01_agent_loop/code_openai_api.py
+# Anthropic SDK variant
+python s01_agent_loop/code_anthropic_api.py
 
-# Or use any OpenAI-compatible service:
+# OpenAI SDK variant
+python s01_agent_loop/code_openai_api.py
+```
+
+### Using cloud LLM providers
+
+OpenAI-compatible service:
+
+```bash
 export OPENAI_BASE_URL=https://api.deepseek.com
 export OPENAI_API_KEY=your-key
 export MODEL_ID=deepseek-v4-pro
 python s01_agent_loop/code_openai_api.py
 ```
 
-Set environment variables for the Anthropic SDK variant:
+Anthropic SDK variant:
 
 ```bash
 export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
