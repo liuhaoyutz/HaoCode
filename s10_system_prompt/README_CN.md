@@ -33,3 +33,9 @@ def assemble_system_prompt(context):
 - **每轮重新组装**：提示词在每次 LLM 调用前重建，而非缓存。这意味着新加载的技能和记忆会立即出现。
 - **context 字典是唯一状态**：`context = {"memories": "...", "connected_mcp": [...]}`——所有动态段落数据通过一个对象流转。
 - **时间始终是最新的**：提示词中的 `datetime.now()`。智能体无需 tool call 就能知道当前时间。
+
+## 尝试如下prompt
+
+1. `Read the file README.md` (observe the three always-loaded sections)
+2. `Create a file called .memory/MEMORY.md with content "- [test](test.md) — test memory"` (write a memory index)
+3. `Read the file code.py` (observe whether the memory section appears)

@@ -25,3 +25,9 @@ The model itself decides what tasks to create and when to update their status. T
 - **Status enum is strict**: Only `pending`, `in_progress`, `completed`. No custom statuses — simplicity ensures the agent uses it consistently.
 - **Full replace, not patch**: Each `todo_write` call replaces the entire task list. This is deliberate — the model must restate everything, which keeps it aware of the full plan.
 - **JSON persistence**: Todos are saved to `.tasks/current_todos.json`, but the agent doesn't directly read them. The tool is write-only by design.
+
+## Try these prompts
+
+1. `Refactor s05_todo_write/example/hello.py: add type hints, docstrings, and a main guard` (should list 3 steps first, then execute)
+2. `Create a Python package under s05_todo_write/example/demo_pkg with __init__.py, utils.py, and tests/test_utils.py`
+3. `Review Python files under s05_todo_write/example and fix any style issues`

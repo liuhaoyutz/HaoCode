@@ -33,3 +33,9 @@ Emergency: reactive_compact
 - **Tool results are the main culprit**: Tool output grows much faster than conversation. The micro_compact and budget layers specifically target tool results.
 - **Transcripts are saved before compaction**: Every compaction writes a `.jsonl` transcript to disk. Nothing is silently lost.
 - **Summary is LLM-generated**: L4 uses the model to summarize itself. This produces a higher-quality compact than heuristic truncation.
+
+## Try these prompts
+
+1. `Read the file README.md, then read code.py, then read s01_agent_loop/README.md` (read multiple files consecutively, observe L2 compressing old results)
+2. `Read every file in s08_context_compact/` (read a large amount of content at once, observe L3 persisting to disk)
+3. Chat for 20+ turns, observe whether `[auto compact]` or `[reactive compact]` appears

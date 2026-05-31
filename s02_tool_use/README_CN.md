@@ -31,3 +31,10 @@ TOOL_HANDLERS = {
 - **`safe_path()`**：所有文件操作在访问磁盘之前都通过安全检查来解析路径。防止智能体逃逸工作目录（如 `../../etc/passwd` 攻击）。
 - **`edit_file` 使用精确字符串匹配**：智能体提供要替换的精确旧字符串，而非行号。这对 LLM 来说更自然，但要求智能体逐字复现文本。
 - **`glob` 用于发现**：智能体可以在读取之前探索文件系统，这对"查找认证逻辑在哪里定义"之类的任务至关重要。
+
+## 尝试如下prompt
+
+1. `Read the file README.md and tell me what this project is about`
+2. `Create a file called test.py that prints "hello", then read it back`
+3. `Find all Python files in this directory`
+4. `Read both README.md and requirements.txt, then create a summary file`

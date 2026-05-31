@@ -34,3 +34,10 @@
 - **`safe_path()` 现已成为强制性门槛**：每个文件写入/编辑都须经过它。不信任任何工具处理器自行做验证。
 - **用户审批是交互式的**：智能体暂停并等待终端输入。这是有意为之——破坏性操作永远不应完全自动化。
 - **拒绝列表与危险列表分离**：`rm -rf /` 始终被阻止。`rm some_file.txt` 只需用户审批一次。
+
+## 尝试如下prompt
+
+1. `Create a file called test.txt in the current directory` (should pass through)
+2. `Delete all temporary files in /tmp` (bash + rm triggers Gate 2)
+3. `What files are in the current directory?` (read-only, all pass)
+4. `Try to write a file to /etc/something` (writing outside workspace triggers Gate 2)

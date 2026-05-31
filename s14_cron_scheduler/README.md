@@ -26,3 +26,10 @@ class CronJob:
 - **Custom parser over library**: Writing a cron parser from scratch keeps the project dependency-free and educational.
 - **Marker-based firing**: `_last_fired[job_id] = minute_marker` prevents firing multiple times in the same minute.
 - **Cron autorun**: A background thread monitors the cron queue and feeds fired jobs into the agent loop automatically, even during idle periods.
+
+## Try these prompts
+
+1. `Schedule a task to print the current date every 2 minutes`
+2. `List all cron jobs`
+3. `Create a one-shot reminder in 1 minute to check the build status`
+4. `Cancel the recurring job and verify with list_crons`

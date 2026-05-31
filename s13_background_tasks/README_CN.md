@@ -33,3 +33,9 @@
 - **线程安全的结果收集**：`background_lock` 保护共享的 `background_tasks` 和 `background_results` 字典。
 - **结果以结构化通知形式送达**：`<task_notification>` XML 块包含 task_id、状态和摘要。模型可以可靠地解析这些信息。
 - **后台任务不中断当前工作**：结果等待到下一轮消息构建时才出现。智能体永远不会收到中途通知。
+
+## 尝试如下prompt
+
+1. `Run pip list in the background and find all Python files in this directory`
+2. `Run npm install (use run_in_background) and while waiting, read package.json`
+3. `Create a task to setup the project, then run pip list in the background`

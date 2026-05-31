@@ -24,3 +24,11 @@
 - **按主题组织的文件，而非按时间顺序的日志**：记忆按主题组织（如 `debugging.md`、`patterns.md`）而非按时间戳。这使得检索更有用。
 - **MEMORY.md 作为索引**：单个文件列出所有记忆主题。它始终包含在系统提示词中（最多 2000 字符）。主题文件按需加载。
 - **记忆是纯 markdown**：人类可读，可在智能体之外编辑。知识库不是一个黑箱。
+
+## 尝试如下prompt
+enter across multiple turns, observe memory accumulation and loading:
+
+1. `I prefer using tabs for indentation, not spaces. Remember that.`
+2. `Create a Python file called test.py` (observe whether the Agent uses tabs)
+3. `What did I tell you about my preferences?` (observe whether the Agent remembers)
+4. `I also prefer single quotes over double quotes for strings.`

@@ -36,3 +36,9 @@ Lead Agent                  Teammate (thread)
 - **Consume-on-read**: `read_inbox()` reads then deletes the file. Messages are delivered exactly once.
 - **Teammates run in daemon threads**: When the main process exits, all teammates exit automatically.
 - **Each teammate has its own agent loop**: Not a shared loop with multiplexing. This means each teammate independently calls the LLM API.
+
+## Try these prompts
+
+1. `Spawn alice as a backend developer. Ask her to create a file called schema.sql with a users table.`
+2. `Check your inbox for alice's result.`
+3. `Spawn bob as a tester. Ask him to check if schema.sql exists and list its contents.`

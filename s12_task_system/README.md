@@ -24,3 +24,10 @@ class Task:
 - **Auto-unblock on completion**: When a task completes, the system scans for tasks that just became unblocked and reports them. This provides immediate feedback.
 - **Ownership prevents conflicts**: Only one agent can claim a task. Once claimed, others see it as `in_progress` and skip it.
 - **ID includes timestamp**: `task_<unix_ts>_<random>` — sortable by creation time, collision-resistant.
+
+## Try these prompts
+
+1. `Create tasks: setup database schema, create API endpoints (depends on schema), write tests (depends on endpoints), write docs (depends on schema)`
+2. `List all tasks and their statuses`
+3. `Claim the first unblocked task and complete it`
+4. `List tasks again — which ones are now unblocked?`

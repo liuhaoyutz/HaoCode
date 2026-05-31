@@ -25,3 +25,9 @@
 - **状态枚举严格受限**：仅有 `pending`、`in_progress`、`completed`。没有自定义状态——简洁性确保智能体一致使用。
 - **全量替换，而非增量补丁**：每次 `todo_write` 调用替换整个任务列表。这是有意为之——模型必须重新陈述一切，这使它始终清楚完整计划。
 - **JSON 持久化**：待办事项保存到 `.tasks/current_todos.json`，但智能体不直接读取它们。该工具在设计上是只写的。
+
+## 尝试如下prompt
+
+1. `Refactor s05_todo_write/example/hello.py: add type hints, docstrings, and a main guard` (should list 3 steps first, then execute)
+2. `Create a Python package under s05_todo_write/example/demo_pkg with __init__.py, utils.py, and tests/test_utils.py`
+3. `Review Python files under s05_todo_write/example and fix any style issues`

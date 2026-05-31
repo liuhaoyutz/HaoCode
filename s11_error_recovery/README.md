@@ -27,3 +27,9 @@ class RecoveryState:
 - **Retry with jitter**: `BASE_DELAY * 2^attempt + random(0, 25%)`. Without jitter, multiple retrying clients would synchronize and hammer the API in lockstep.
 - **max_tokens escalation is gated**: Only escalate once per conversation. Infinite escalation would be a bug.
 - **Continuation prompts keep state**: The continuation prompt tells the model not to repeat completed work. Without this, it would loop.
+
+## Try these prompts
+
+1. Ask the Agent to generate a very long piece of code, and observe whether it automatically continues after truncation (look for the `[max_tokens] escalating` log)
+2. Read many files consecutively to bloat the context, and observe reactive compact
+3. If you encounter 429/529, observe the exponential backoff log output

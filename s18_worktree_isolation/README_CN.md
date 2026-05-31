@@ -22,3 +22,7 @@
 - **带未提交更改检查的安全删除**：`remove_worktree()` 如果有未提交文件或未推送的提交，则拒绝删除。使用 `discard_changes=true` 强制删除。
 - **事件日志**：所有工作树操作（创建、删除、保留）记录到 `.worktrees/events.jsonl` 用于审计追踪。
 - **分支命名规范**：工作树使用分支前缀 `wt/{name}` 以避免与 feature 分支冲突。
+
+## 尝试如下prompt
+
+`Create two tasks, then create worktrees for each (bind with task_id). Spawn alice and bob. Watch them auto-claim and work in isolated directories.`

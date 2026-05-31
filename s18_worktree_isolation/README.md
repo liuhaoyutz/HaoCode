@@ -22,3 +22,7 @@ Worktrees:          ~/project/.worktrees/{name}/
 - **Safe removal with uncommitted-changes check**: `remove_worktree()` refuses to delete if there are uncommitted files or unpushed commits. Use `discard_changes=true` to force.
 - **Event logging**: All worktree operations (create, remove, keep) are logged to `.worktrees/events.jsonl` for audit trails.
 - **Branch naming convention**: Worktrees use branch prefix `wt/{name}` to avoid collisions with feature branches.
+
+## Try this prompt
+
+`Create two tasks, then create worktrees for each (bind with task_id). Spawn alice and bob. Watch them auto-claim and work in isolated directories.`

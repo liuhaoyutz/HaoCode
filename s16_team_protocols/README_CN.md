@@ -40,3 +40,8 @@ class ProtocolState:
 - **状态追踪**：`pending_requests` 字典跟踪所有进行中的协议。通过 request_id 匹配响应。
 - **阻塞等待**：当队友提交计划时，它每 `IDLE_POLL_INTERVAL` 秒轮询一次收件箱，直到收到响应。等待期间队友无法继续工作。
 - **两个协议，相同模式**：计划审批和关闭使用相同的请求-响应机制。添加更多协议意味着添加更多类型，而非新的基础设施。
+
+## 尝试如下prompt
+
+1. `Spawn alice as a backend dev. Ask her to create a file. Then request her shutdown.`
+2. `Spawn bob with a refactoring task. Have him submit a plan first. Then review and approve it.`

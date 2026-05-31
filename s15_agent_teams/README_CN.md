@@ -36,3 +36,9 @@ class MessageBus:
 - **读取即消费**：`read_inbox()` 先读取再删除文件。消息精确投递一次。
 - **队友运行在守护线程中**：当主进程退出时，所有队友自动退出。
 - **每个队友有自己的智能体循环**：不是带多路复用的共享循环。这意味着每个队友独立调用 LLM API。
+
+## 尝试如下prompt
+
+1. `Spawn alice as a backend developer. Ask her to create a file called schema.sql with a users table.`
+2. `Check your inbox for alice's result.`
+3. `Spawn bob as a tester. Ask him to check if schema.sql exists and list its contents.`

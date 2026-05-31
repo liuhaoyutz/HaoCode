@@ -36,3 +36,9 @@ Each module provides two implementations:
 |------|-----|-------|
 | `code_anthropic_api.py` | Anthropic Messages API | `base_url` must NOT include `/v1` |
 | `code_openai_api.py` | OpenAI Chat Completions API | `base_url` must include `/v1` |
+
+## Try these prompts:
+
+1. `Create a file called hello.py that prints "Hello, World!"`
+2. `List all Python files in this directory`
+3. `What is the current git branch?`

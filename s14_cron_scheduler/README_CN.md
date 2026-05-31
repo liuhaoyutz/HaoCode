@@ -26,3 +26,10 @@ class CronJob:
 - **自定义解析器而非库依赖**：从零编写 cron 解析器使项目保持无依赖，并具有教育意义。
 - **基于标记的触发**：`_last_fired[job_id] = minute_marker` 防止在同一分钟内多次触发。
 - **Cron 自动运行**：一个后台线程监控 cron 队列，将触发的任务自动送入智能体循环，即使在空闲期间也是如此。
+
+## 尝试如下prompt
+
+1. `Schedule a task to print the current date every 2 minutes`
+2. `List all cron jobs`
+3. `Create a one-shot reminder in 1 minute to check the build status`
+4. `Cancel the recurring job and verify with list_crons`

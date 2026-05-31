@@ -29,3 +29,9 @@ Parent agent
 - **30-turn safety limit**: A hard cap on subagent rounds prevents infinite loops from consuming all resources.
 - **Context isolation is the feature**: The subagent starts with a single user message. No parent conversation context is carried over. This keeps the parent's context clean and focused.
 - **Only the final text matters**: The subagent loop collects text from the last assistant message and returns it. Tool calls and intermediate results are discarded.
+
+## Try these prompts
+
+1. `Use a subtask to find what testing framework this project uses` (sub-Agent reads files, main Agent receives only the conclusion)
+2. `Delegate: read all .py files in agents/ and summarize what each one does`
+3. `Use a task to create s06_subagent/example/string_tools.py with a slugify(text: str) function, then verify it from the parent agent`

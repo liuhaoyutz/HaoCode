@@ -74,3 +74,11 @@ The final integration of all 19 previous modules into a single, complete coding 
 - **Tool pool is dynamic**: `assemble_tool_pool()` is called every turn, not cached. New MCP connections are immediately usable.
 - **Cron runs in a separate daemon thread**: `cron_autorun_loop()` monitors the cron queue and fires jobs even when the user hasn't typed anything.
 - **Single-file, no package**: Despite ~1900 lines, everything is in one file. This is intentional for the educational format — the reader can follow the full system flow top to bottom.
+
+## Try these prompts
+
+1. `Create a todo list for inspecting this repo, then list Python files`
+2. `Connect to the docs MCP server and search for agent loop`
+3. `Create two tasks, create worktrees for them, then spawn alice and bob. Ask them to submit plans before claiming tasks.`
+4. `remind me of the meeting in 3 minutes.`
+5. `Run npm install in the background and continue reading README.md`

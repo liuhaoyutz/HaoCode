@@ -29,3 +29,9 @@
 - **30 轮安全限制**：子智能体轮次的硬上限防止无限循环耗尽所有资源。
 - **上下文隔离是核心特性**：子智能体从一条用户消息开始。不携带父对话的任何上下文。这使父智能体的上下文保持干净和专注。
 - **只有最终文本重要**：子智能体循环收集最后一条 assistant 消息的文本并返回。tool call 和中间结果被丢弃。
+
+## 尝试如下prompt
+
+1. `Use a subtask to find what testing framework this project uses` (sub-Agent reads files, main Agent receives only the conclusion)
+2. `Delegate: read all .py files in agents/ and summarize what each one does`
+3. `Use a task to create s06_subagent/example/string_tools.py with a slugify(text: str) function, then verify it from the parent agent`

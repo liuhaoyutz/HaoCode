@@ -24,3 +24,11 @@ After each turn:
 - **Semantic topic files, not chronological logs**: Memories are organized by topic (e.g., `debugging.md`, `patterns.md`) rather than by timestamp. This makes retrieval more useful.
 - **MEMORY.md as an index**: A single file lists all memory topics. It's always included in the system prompt (up to 2000 chars). Topic files are loaded on demand.
 - **Memories are plain markdown**: Human-readable, editable outside the agent. The knowledge base is not a black box.
+
+## Try these prompts 
+enter across multiple turns, observe memory accumulation and loading:
+
+1. `I prefer using tabs for indentation, not spaces. Remember that.`
+2. `Create a Python file called test.py` (observe whether the Agent uses tabs)
+3. `What did I tell you about my preferences?` (observe whether the Agent remembers)
+4. `I also prefer single quotes over double quotes for strings.`

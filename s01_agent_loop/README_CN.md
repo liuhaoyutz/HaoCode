@@ -36,3 +36,9 @@ while True:
 |------|-----|-------|
 | `code_anthropic_api.py` | Anthropic Messages API | `base_url` 不能包含 `/v1` |
 | `code_openai_api.py` | OpenAI Chat Completions API | `base_url` 必须包含 `/v1` |
+
+## 尝试如下prompt
+
+1. `Create a file called hello.py that prints "Hello, World!"`
+2. `List all Python files in this directory`
+3. `What is the current git branch?`

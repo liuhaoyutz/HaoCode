@@ -24,3 +24,9 @@
 - **基于文件系统的注册表**：技能存放在 `skills/` 目录中。`scan_skills()` 在启动时读取它们。无需数据库、无需 API——只需文件。
 - **第一层是免费的**：技能名称 + 一行描述约消耗 100 tokens。有用的技能可能消耗数千 tokens。双层设计优化了上下文使用。
 - **Markdown 作为通用格式**：技能是纯 `.md` 文件。任何人都可以创建技能，无需学习新的 DSL。
+
+## 尝试如下prompt
+
+1. `What skills are available?`
+2. `Load the code-review skill and follow its instructions`
+3. `I need to do a code review -- load the relevant skill first`

@@ -29,3 +29,7 @@
 - **身份重新注入**：上下文压缩后，队友的身份消息被重新插入。没有这一点，智能体在压缩后会忘记自己是谁。
 - **轮询，而非推送**：队友每 `IDLE_POLL_INTERVAL`（5 秒）检查一次收件箱消息和无人认领的任务。这避免了通知系统的复杂性。
 - **Worktree 自动切换**：当队友认领一个绑定到 worktree 的任务时，它的 `cwd` 自动切换到该 worktree。
+
+## 尝试如下prompt
+
+`Create 3 tasks on the board, then spawn alice and bob. Watch them auto-claim and work.`

@@ -33,3 +33,9 @@
 - **钩子是注册的，而非依赖注入的**：`register_hook("PreToolUse", my_callback)`——简单而明确。无需复杂的 DI 框架。
 - **四个事件已足够**：UserPromptSubmit、PreToolUse、PostToolUse、Stop。覆盖了整个生命周期，没有过度设计。
 - **权限逻辑移至钩子中**：前一章的"三道门"权限系统现在只是一个 `PreToolUse` 钩子。智能体循环本身保持简洁。
+
+## 尝试如下prompt
+
+1. `Read the file README.md` (should pass directly, observe hook logs)
+2. `Create a file called test.txt` (after creation, observe if PostToolUse fires)
+3. `Delete all temporary files in /tmp` (bash + rm triggers permission hook)

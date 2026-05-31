@@ -33,3 +33,9 @@ def assemble_system_prompt(context):
 - **Re-assembled every turn**: The prompt is reconstructed before each LLM call, not cached. This means newly loaded skills and memories appear immediately.
 - **Context dictionary is the single state**: `context = {"memories": "...", "connected_mcp": [...]}` — all dynamic section data flows through one object.
 - **Time is always current**: `datetime.now()` in the prompt. The agent always knows what time it is without a tool call.
+
+## Try these prompts
+
+1. `Read the file README.md` (observe the three always-loaded sections)
+2. `Create a file called .memory/MEMORY.md with content "- [test](test.md) — test memory"` (write a memory index)
+3. `Read the file code.py` (observe whether the memory section appears)

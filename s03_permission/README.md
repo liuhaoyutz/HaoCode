@@ -34,3 +34,10 @@ execute tool
 - **`safe_path()` is now a mandatory gate**: Every file write/edit goes through it. No tool handler is trusted to do its own validation.
 - **User approval is interactive**: The agent pauses and waits for terminal input. This is deliberate — destructive operations should never be fully automated.
 - **Deny list is separate from destructive list**: `rm -rf /` is always blocked. `rm some_file.txt` only needs user approval once.
+
+## Try these prompts
+
+1. `Create a file called test.txt in the current directory` (should pass through)
+2. `Delete all temporary files in /tmp` (bash + rm triggers Gate 2)
+3. `What files are in the current directory?` (read-only, all pass)
+4. `Try to write a file to /etc/something` (writing outside workspace triggers Gate 2)

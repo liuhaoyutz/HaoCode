@@ -27,3 +27,9 @@ class RecoveryState:
 - **带抖动的重试**：`BASE_DELAY * 2^attempt + random(0, 25%)`。没有抖动，多个重试的客户端会同步并以步调一致地冲击 API。
 - **max_tokens 升级是有节制的**：每次对话只升级一次。无限升级将是一个 bug。
 - **续写提示保持状态**：续写提示告诉模型不要重复已完成的工作。没有这一点，它会陷入循环。
+
+## 尝试如下prompt
+
+1. Ask the Agent to generate a very long piece of code, and observe whether it automatically continues after truncation (look for the `[max_tokens] escalating` log)
+2. Read many files consecutively to bloat the context, and observe reactive compact
+3. If you encounter 429/529, observe the exponential backoff log output

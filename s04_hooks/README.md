@@ -33,3 +33,9 @@ User types query
 - **Hooks are registered, not dependency-injected**: `register_hook("PreToolUse", my_callback)` — simple and explicit. No complex DI framework needed.
 - **Four events are sufficient**: UserPromptSubmit, PreToolUse, PostToolUse, Stop. These cover the entire lifecycle without over-engineering.
 - **Permission logic moved to hooks**: The previous chapter's three-gate permission system is now just a `PreToolUse` hook. The agent loop itself stays clean.
+
+## Try these prompts
+
+1. `Read the file README.md` (should pass directly, observe hook logs)
+2. `Create a file called test.txt` (after creation, observe if PostToolUse fires)
+3. `Delete all temporary files in /tmp` (bash + rm triggers permission hook)

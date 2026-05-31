@@ -33,3 +33,9 @@ Emergency: reactive_compact
 - **tool result 是主要元凶**：tool 输出增长速度远超对话。micro_compact 和 budget 层专门针对 tool result。
 - **压缩前保存抄本**：每次压缩都将 `.jsonl` 抄本写入磁盘。不会有内容被默默丢弃。
 - **摘要是 LLM 生成的**：L4 使用模型来总结自己。这比启发式截断产生更高质量的压缩结果。
+
+## 尝试如下prompt
+
+1. `Read the file README.md, then read code.py, then read s01_agent_loop/README.md` (read multiple files consecutively, observe L2 compressing old results)
+2. `Read every file in s08_context_compact/` (read a large amount of content at once, observe L3 persisting to disk)
+3. Chat for 20+ turns, observe whether `[auto compact]` or `[reactive compact]` appears

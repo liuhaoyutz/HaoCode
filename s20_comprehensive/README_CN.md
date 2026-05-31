@@ -74,3 +74,11 @@
 - **工具池是动态的**：`assemble_tool_pool()` 每轮调用，不缓存。新 MCP 连接立即可用。
 - **Cron 运行在独立的守护线程中**：`cron_autorun_loop()` 监控 cron 队列，即使用户没有输入任何内容也会触发任务。
 - **单文件、非包结构**：尽管约 1900 行，一切都在一个文件中。这是为了教育格式有意为之——读者可以从头到尾追踪完整系统流程。
+
+## 尝试如下prompt
+
+1. `Create a todo list for inspecting this repo, then list Python files`
+2. `Connect to the docs MCP server and search for agent loop`
+3. `Create two tasks, create worktrees for them, then spawn alice and bob. Ask them to submit plans before claiming tasks.`
+4. `remind me of the meeting in 3 minutes.`
+5. `Run npm install in the background and continue reading README.md`

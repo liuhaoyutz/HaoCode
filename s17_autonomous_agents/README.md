@@ -29,3 +29,7 @@ Agents that self-manage their work lifecycle. When idle, they poll for new tasks
 - **Identity re-injection**: After context compaction, the teammate's identity message is re-inserted. Without this, the agent forgets who it is after a compact.
 - **Polling, not push**: Teammates check every `IDLE_POLL_INTERVAL` (5s) for inbox messages and unclaimed tasks. This avoids the complexity of a notification system.
 - **Worktree auto-switch**: When a teammate claims a task bound to a worktree, its `cwd` automatically switches to that worktree.
+
+## Try this prompt
+
+`Create 3 tasks on the board, then spawn alice and bob. Watch them auto-claim and work.`

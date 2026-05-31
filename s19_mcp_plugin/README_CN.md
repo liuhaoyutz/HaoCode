@@ -23,3 +23,9 @@ MCP 服务器 "deploy" 暴露： trigger, status
 - **`normalize_mcp_name()`**：将服务器和工具名称清理为 `[a-zA-Z0-9_-]`。防止通过 MCP 工具名称中的特殊字符进行注入。
 - **动态工具池组装**：`assemble_tool_pool()` 在每次 LLM 调用前将内置工具与所有连接的 MCP 工具合并。新连接的服务器立即可用。
 - **用于演示的模拟服务器**：`docs` 和 `deploy` 是硬编码的模拟 MCP 服务器。在实际实现中，这些将是与外部进程或 HTTP 端点的实时连接。
+
+## 尝试如下prompt
+
+1. `Connect to the docs MCP server and search for something`
+2. `Connect to the deploy server and trigger a deployment`
+3. `Connect both servers — what tools are now available?`
