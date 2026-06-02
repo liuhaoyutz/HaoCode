@@ -17,6 +17,8 @@ class Task:
     blockedBy: list[str]  # task IDs that must complete first
 ```
 
+The core loop doesn't have anything directly tied to tasks, but when the user's input contains task-related content (e.g., "Create a task to access the database"), it triggers the task tool. The `run_create_task` function calls `create_task` to create a task and `save_task` to write the task's information to its corresponding JSON file. `claim_task` assigns a pending task to an owner and marks it as `"in_progress"`. Only tasks with `"pending"` status can be claimed; already claimed or completed tasks cannot be claimed again. If a task has any uncompleted dependencies, it cannot be claimed. `complete_task` marks an in-progress task as completed and automatically unblocks downstream tasks that depend on it.
+
 ## Design Decisions
 
 - **File-based persistence**: Each task is a `.tasks/task_xxx.json` file. No database dependency. Tasks survive restarts.

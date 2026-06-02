@@ -30,6 +30,8 @@ Lead Agent                  Teammate (thread)
     │   ◄──── result ────────────┤ (final summary)
 ```
 
+Each agent's inbox is a JSONL file — every agent has its own dedicated `.jsonl` file. `MessageBus` is a class with two functions: `send` writes a message to a specified agent's inbox, and `read_inbox` reads from the agent's own inbox. `spawn_teammate_thread` creates a separate thread for each teammate agent, each with its own independent prompt, tool list, and message list. When a teammate agent finishes executing, it sends its final message back to the lead agent.
+
 ## Design Decisions
 
 - **File-based mailboxes**: `.mailboxes/{agent_name}.jsonl` — simple, persistent, debuggable. No message queue infrastructure needed.

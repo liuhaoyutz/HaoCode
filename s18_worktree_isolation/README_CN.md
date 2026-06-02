@@ -15,6 +15,12 @@
   任务："refactor"   → 工作树 "refactor"   （分支：wt/refactor）
 ```
 
+增加一个工具create_worktree，LLM创建任务时会调用create_worktree工具通过git worktree命令，创建worktree。
+同时将task与worktree绑定，即将wroktree的名字赋值给Task.worktree字段。
+spawn_teammate_thread函数中，teammate agent的线程函数run()中，定义了wt_ctx字典，用于保存teammate的worktree路径。
+teammate认领带worktree的任务时，teammate的将task的worktree路径保存到wt_ctx中；teammate agent的所有工具都将在worktree下执行。
+这样就达到了不同agent之间互相隔离的目的。
+
 ## 设计决策
 
 - **任务-工作树绑定**：`Task.worktree` 字段将任务链接到其工作树。当队友认领任务时，它会切换到那个目录。

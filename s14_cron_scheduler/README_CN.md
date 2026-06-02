@@ -21,6 +21,14 @@ class CronJob:
 - **每分钟匹配**：调度线程每秒检查所有任务，以当前分钟标记为基准，避免重复触发。
 - **一次性任务自动删除**：非重复任务在触发后从调度表中移除。
 
+定时任务会保存到.scheduled_tasks.json文件中。
+每次程序启动时：
+（1）先调用load_durable_jobs从.scheduled_tasks.json文件中读取已经设置的定时任务，保存到scheduled_jobs字典中。
+（2）再调用threading.Thread(target=cron_scheduler_loop, daemon=True).start()启动调度器线程，每秒检查一次，时间到了把任务塞进cron_queue列表。
+再由 queue processor 在 Agent 空闲时自动交付。
+（3）再调用threading.Thread(target=queue_processor_loop, daemon=True).start()启动处理线程，每0.2秒检查一次cron_queue中有没有定时任务需要执行，
+如果有，调用run_agent_turn_locked进而调用agent_loop执行该定时任务。
+
 ## 设计决策
 
 - **自定义解析器而非库依赖**：从零编写 cron 解析器使项目保持无依赖，并具有教育意义。

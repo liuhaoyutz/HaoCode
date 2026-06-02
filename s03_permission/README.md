@@ -28,6 +28,14 @@ Gate 3: User Approval (for destructive ops)
 execute tool
 ```
 
+Let's look more closely at Gate 2, which defines the following `PERMISSION_RULES`:
+- For the `write_file` and `edit_file` tools: if the target file path is outside the workspace directory, return `"Writing outside workspace"`.
+- For the `bash` tool: if the command contains any of the 3 strings `"rm "`, `"> /etc"`, or `"chmod 777"`, return `"Potentially destructive command"`.
+- For the `bash` tool: if the command contains any of the 4 strings `"curl"`, `"wget"`, `"pip install"`, or `"npm install"`, return `"Downloading or installing packages"`.
+- For the `write_file` and `edit_file` tools: if the target filename ends with `".pyc"`, `".exe"`, `".bin"`, or `".so"`, return `"Writing binary or compiled file"`.
+
+If the tool the LLM requests matches one of these four cases, Gate 3 is triggered, requiring user confirmation before execution.
+
 ## Design Decisions
 
 - **Gates are ordered by cost**: Gate 1 (free) runs first, Gate 3 (user interaction, expensive) runs last.

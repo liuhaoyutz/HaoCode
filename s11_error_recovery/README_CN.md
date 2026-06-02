@@ -15,6 +15,15 @@ class RecoveryState:
     current_model: str
 ```
 
+注意：
+1、LLM的调用被包裹在with_retry函数中，该函数在调用LLM过程中，处理了429和529错误：
+429（限流错误），客户端发送的请求过于频繁，超出账号限制（如每分钟请求数 RPM 或每分钟令牌数 TPM）
+529（过载错误），服务器整体负载过高，暂时无法处理客户请求。
+对于这两种错误，都是调用retry_delay计算等待时长，再重试，最多重试10次。其中，对于529错误，如果出现529错误大于3次，切换备用模型。
+2、prompt过长错误，调用reactive_compact函数，只保留最后5条消息，第次对话只尝试一次。
+3、max_tokens错误，表格LLM没有输出完，已经达到最大token数。默认max_tokens为8000，遇到这个错误，将max_tokens设置为64000，再尝试一次。
+如果还是出现max_tokens错误，流入续写提示词CONTINUATION_PROMPT，要求LLM续写，最多续写3次。
+
 ## 恢复策略
 
 - **429（限流）**：带抖动的指数退避（`base * 2^attempt + random`）。最多重试 3 次。

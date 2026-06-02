@@ -27,6 +27,11 @@ def assemble_system_prompt(context):
     return "\n\n".join(sections)
 ```
 
+Notes:
+1. Before each session, `get_system_prompt` is called. This function first checks whether the context has changed. If not, it returns the cached system prompt directly. If the context has changed, it calls `assemble_system_prompt` to rebuild the system prompt from the new context and returns the new prompt.
+2. `assemble_system_prompt` assembles the system prompt by section. The mandatory sections are `identity`, `tools`, `workspace`, `planning`, `delegation`, and `skills`. Only the `memory` section is conditionally loaded — it is included only when `MEMORY.md` exists and has content.
+3. After each round of LLM conversation, `update_context` is called to update the context, then `get_system_prompt` is called to retrieve the updated system prompt.
+
 ## Design Decisions
 
 - **Sections are ordered by importance**: Identity and tools first, dynamic state (memories, MCP) later. The model pays more attention to early tokens.

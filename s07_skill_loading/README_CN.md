@@ -18,6 +18,17 @@
     → 完整 SKILL.md 内容作为 tool_result 注入
 ```
 
+注意：
+1、skills目录下是预置的skill。
+2、_scan_skills函数在程序开始运行时就被调用执行，扫描skills目录下的所有skill，提取该skill的name，description，raw（完整的SKILL.md的内容），
+做为键值，注册到SKILL_REGISTRY[name]中。注意“content”对应完整的SKILL.md的内容（即raw）。这样，程序一运行，就知道有哪些skill可用（name, description），
+并且有skill的完整内容（即raw）。
+3、build_system函数用于创建系统提示词，它会调用list_skills函数提取SKILL_REGISTRY中的每个skill的name和description（不提取content），注入到系统提示词中，
+这就是第一层加载。
+4、系统提示词中指示如下需要加载完整的skill信息，LLM可以调用load_skill工具。load_skill工具对应工具函数load_skill会提取SKILL_REGISTRY中的相应skill的content，
+注入到消息列表，下一轮LLM对话时就会使用该skill了，这就是第二层加载。
+
+
 ## 设计决策
 
 - **Frontmatter 解析**：技能使用 YAML frontmatter（`---` 块）存储元数据（名称、描述）。解析器在不依赖外部库的情况下提取这些信息。

@@ -27,6 +27,10 @@
   trigger_hooks("Stop")               ← 统计、清理
 ```
 
+需要注意的是：一个hook可以对应多个回调函数。例如PreToolUse事件可以对应permission_hook、log_hook、rate_limit_hook三个回调函数，
+分别执行权限检查，日志记录，速率限制。
+这就是hook的作用，有了hook，就不必把三个函数调用都直接放在主循环中。
+
 ## 设计决策
 
 - **首个非 None 返回值胜出**：如果任何 pre-tool 钩子返回字符串，该字符串将成为工具结果并跳过执行。这就是权限钩子的工作方式。

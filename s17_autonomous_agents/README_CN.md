@@ -23,6 +23,12 @@
                                      └──── （再次空闲轮询）
 ```
 
+spawn_teammate_thread函数创建teammate子线程，线程函数run()中的teammate主循环分为2个部分，一是work，二是idle。
+work部分首先读取收件箱，处理其他agent发给自己的消息，调用LLM和工具。
+work部分执行完毕后，就会执行idle部分，调用idle_poll函数，该函数首先查看收件箱，如果有要处理的消息，将消息注入messages列表，返回work部分执行。
+如果没有要处理的消息，idle_poll函数会调用scan_unclaimed_tasks，查看有没有未分配的任务，如果有任务，将任务注入messages列表，返回work部分执行。
+如果idle_pool空等待60秒，没有任务可执行，就结束teammate agent。
+
 ## 设计决策
 
 - **`scan_unclaimed_tasks()`**：查找待处理、无人认领且依赖已满足的任务。队友自动认领找到的第一个任务。

@@ -28,6 +28,13 @@
 执行工具
 ```
 
+具体来看一下第二道门，PERMISSION_RULES定义了如下规则：
+对于write_file和edit_file两个工具，如果参数指定的要编辑的文件位于工作目录之外，则返回“Writing outside workspace”。
+对于bash工具，如果命令包含“rm ”，“> /etc”，“chmod 777”这3种字符串，则返回“Potentially destructive command”。
+对于bash工具，如果命令包含"curl", "wget", "pip install", "npm install"这4种字符串，则返回“Downloading or installing packages”。
+对于write_file和edit_file两个工具，如果参数指定的要编辑的文件名以".pyc", ".exe", ".bin", ".so"结尾，则返回"Writing binary or compiled file"。
+如果LLM要求执行的工具符合上面四种情况之一，就会触发第三道门，要求用户确认是否执行。
+
 ## 设计决策
 
 - **按成本排序的门控**：第一道门（零成本）最先执行，第三道门（用户交互，成本高昂）最后执行。

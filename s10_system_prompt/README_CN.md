@@ -27,6 +27,13 @@ def assemble_system_prompt(context):
     return "\n\n".join(sections)
 ```
 
+注意：
+1、每次会话前，先调用get_system_prompt函数，该函数首先检查context有没有变化，如果没有变化，直接返回缓存的system prompt。
+如果context有变化，则调用assemble_system_prompt，根据新的context重新组装system prompt，并返回新的system prompt。
+2、assemble_system_prompt函数按section组装system prompt，必须存在的section有identity、tools、workspace、planning、delegation、skills，
+只有memory section是有选择性加载的，只有当MEMORY.md存在且有内容，才加载memory section。
+3、每轮LLM对话后，调用update_context更新context，然后调用get_system_prompt重新取得system prompt。
+
 ## 设计决策
 
 - **段落按重要性排序**：身份和工具信息放在最前面，动态状态（记忆、MCP）放在后面。模型更关注较早的 tokens。

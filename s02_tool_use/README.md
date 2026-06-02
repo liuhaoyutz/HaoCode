@@ -26,6 +26,19 @@ TOOL_HANDLERS = {
 
 The agent loop looks up the tool name in `TOOL_HANDLERS` and dispatches execution. This pattern scales to any number of tools without changing the loop logic.
 
+Note that the line `output = handler(**block.input)` uses dictionary unpacking syntax:
+
+```python
+# Example 1: read_file
+block.input = {"path": "config.py", "limit": 50}
+handler = run_read
+
+# **block.input expands to keyword arguments
+handler(**block.input)
+# Equivalent to:
+run_read(path="config.py", limit=50)
+```
+
 ## Design Decisions
 
 - **`safe_path()`**: All file operations resolve paths through a security check before touching disk. Prevents the agent from escaping the workspace directory (`../../etc/passwd` attacks).

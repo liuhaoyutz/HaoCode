@@ -27,6 +27,8 @@ Emergency: reactive_compact
 │   If API returns "prompt too long": summarize and keep last 5 messages.
 ```
 
+Note: Before each LLM call, three layers of preprocessors are inserted (0 API calls: `tool_result_budget`, `snip_compact`, `micro_compact`). If tokens still exceed the threshold, an LLM summary is triggered (1 API call). If the API returns an error, emergency compaction clips the context.
+
 ## Design Decisions
 
 - **Layers are ordered by cost**: L1-L3 are free (no API call). L4 costs one call. Emergency mode is triggered by failure, not speculation.

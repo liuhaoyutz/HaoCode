@@ -26,6 +26,19 @@ TOOL_HANDLERS = {
 
 智能体循环在 `TOOL_HANDLERS` 中查找工具名称并调度执行。此模式可以扩展到任意数量的工具，而无需更改循环逻辑。
 
+注意“output = handler(**block.input)”这一句使用了字典解包语法：
+
+```python
+# 示例 1：read_file
+block.input = {"path": "config.py", "limit": 50}
+handler = run_read
+
+# **block.input 展开为关键字参数
+handler(**block.input)
+# 等价于：
+run_read(path="config.py", limit=50)
+```
+
 ## 设计决策
 
 - **`safe_path()`**：所有文件操作在访问磁盘之前都通过安全检查来解析路径。防止智能体逃逸工作目录（如 `../../etc/passwd` 攻击）。

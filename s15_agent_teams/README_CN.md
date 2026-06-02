@@ -30,6 +30,11 @@ class MessageBus:
     │   ◄──── result ────────────┤ （最终摘要）
 ```
 
+收件箱是一个jsonl文件，每个Agent有独立的收件箱，即每个Agent对应一个自己的jsonl文件。
+MessageBus是一个类，包含send和read_inbox两个函数，分别用于将消息写到指定Agent的收件箱，读取自己的收件箱。
+spawn_teammate_thread为每个teammate agent创建一个单独的线程运行，具有独立的提示词，工具列表和消息列表。
+teammate agent执行完毕后，将最后一条消息发给lead agent。
+
 ## 设计决策
 
 - **基于文件的邮箱**：`.mailboxes/{agent_name}.jsonl`——简单、持久、可调试。无需消息队列基础设施。

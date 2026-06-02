@@ -17,6 +17,11 @@ class Task:
     blockedBy: list[str]  # 必须先完成的任务 ID 列表
 ```
 
+核心循环没有跟task直接相关的内容，但是，当用户输入的问题中包含task相关内容时（例如：“创建一个任务，该任务用于访问数据库”），会触发task工具的调用。
+run_create_task函数会调用create_task，创建一个task，并调用save_task将该task的信息写到对应的json文件中。
+claim_task将待处理的任务分配给 owner，并标记为“in_progress”状态。只有 pending 状态的任务才能被认领，已认领或已完成的任务不能重复认领。如果task有任何依赖未完成，不能认领。
+complete_task函数将一个进行中的任务标记为已完成，并自动解锁依赖该任务的下游任务。
+
 ## 设计决策
 
 - **基于文件的持久化**：每个任务是一个 `.tasks/task_xxx.json` 文件。不依赖数据库。任务可跨重启持久保存。

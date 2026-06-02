@@ -27,6 +27,16 @@
       智能体看到通知，继续工作
 ```
 
+1、每一轮循环在执行工具调用前，都调用should_run_background函数判断一个task是否应该放在后台执行：
+（1）如果run_in_background为true，说明LLM显式要求task在后台执行。
+（2）如果bash命令包含"install", "build", "test", "deploy", "compile",
+        "docker build", "pip install", "npm install",
+        "cargo build", "pytest", "make"
+    就将task放在后台执行。
+2、如果判断一个task应该放在后台执行后，就会调用start_background_task，用threading.Thread(target=worker, daemon=True)创建守护线程，
+并在守护线程函数worker中执行task。
+3、每一轮循环都调用collect_background_results收集所有已完成的后台任务结果，将background notifications + tool results注入到消息队列中。
+
 ## 设计决策
 
 - **自动检测，而非仅手动选择**：慢关键词（`install`、`build`、`test`、`deploy`、`compile`、`docker build`、`pip install` 等）自动触发后台执行。智能体并不总是知道需要这样做。

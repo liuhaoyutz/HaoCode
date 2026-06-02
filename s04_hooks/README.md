@@ -27,6 +27,8 @@ User types query
   trigger_hooks("Stop")               ← stats, cleanup
 ```
 
+Note that a single hook event can have multiple registered callbacks. For example, the `PreToolUse` event can have three callbacks — `permission_hook`, `log_hook`, and `rate_limit_hook` — which handle permission checking, logging, and rate limiting respectively. This is the power of hooks: without them, all three function calls would have to be placed directly inside the main loop.
+
 ## Design Decisions
 
 - **First non-None return wins**: If any pre-tool hook returns a string, that string becomes the tool result and execution is skipped. This is how permission hooks work.

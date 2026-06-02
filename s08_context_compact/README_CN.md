@@ -27,6 +27,9 @@ Emergency: reactive_compact
 │   如果 API 返回 "prompt too long"：总结并保留最后 5 条消息。
 ```
 
+注意：
+每轮 LLM 调用前插入三层预处理器（0 API，tool_result_budget，snip_compact，micro_compact），token 仍超阈值时触发 LLM 摘要（1 API），API 报错时应急裁剪。
+
 ## 设计决策
 
 - **按成本排序的层级**：L1-L3 免费（无需 API 调用）。L4 消耗一次调用。紧急模式由失败触发，而非猜测触发。

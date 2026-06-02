@@ -27,6 +27,15 @@ Agent loop
       Agent sees notification, continues
 ```
 
+1. Before executing a tool call in each loop iteration, `should_run_background` is called to determine whether a task should run in the background:
+   (1) If `run_in_background` is `true`, the LLM explicitly requested background execution.
+   (2) If the bash command contains any of `"install"`, `"build"`, `"test"`, `"deploy"`, `"compile"`,
+      `"docker build"`, `"pip install"`, `"npm install"`,
+      `"cargo build"`, `"pytest"`, or `"make"`,
+      the task is placed in the background.
+2. When a task is determined to run in the background, `start_background_task` is called, which creates a daemon thread via `threading.Thread(target=worker, daemon=True)` and executes the task in the `worker` function.
+3. Each loop iteration calls `collect_background_results` to collect results from all completed background tasks, injecting background notifications + tool results into the message queue.
+
 ## Design Decisions
 
 - **Auto-detection, not just opt-in**: Slow keywords (`install`, `build`, `test`, `deploy`, `compile`, `docker build`, `pip install`, etc.) trigger background execution automatically. The agent doesn't always know to ask.

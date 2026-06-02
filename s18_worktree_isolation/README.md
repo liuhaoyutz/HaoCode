@@ -15,6 +15,8 @@ Worktrees:          ~/project/.worktrees/{name}/
   Task: "refactor"   → worktree "refactor"   (branch: wt/refactor)
 ```
 
+A new tool, `create_worktree`, is added. When the LLM creates a task, it can call `create_worktree` to create a worktree via the `git worktree` command, and simultaneously bind the task to the worktree by assigning the worktree name to the `Task.worktree` field. In `spawn_teammate_thread`, the teammate agent's `run()` thread function defines a `wt_ctx` dictionary to store the teammate's worktree path. When a teammate claims a task bound to a worktree, the teammate saves the task's worktree path into `wt_ctx`; all of the teammate agent's tools then execute within that worktree. This achieves isolation between different agents.
+
 ## Design Decisions
 
 - **Task-worktree binding**: `Task.worktree` field links a task to its worktree. When a teammate claims the task, it switches to that directory.

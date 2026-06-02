@@ -23,6 +23,10 @@ Parent agent
   Parent continues with summary
 ```
 
+Notes:
+1. The system prompt instructs the LLM to call the `task` tool to create subagents for handling complex tasks in chunks.
+2. The `task` tool's handler function `spawn_subagent` has its own message list and loop, with a maximum of 30 rounds. Only the final message is returned to the main agent.
+
 ## Design Decisions
 
 - **No recursive subagents**: The subagent's tool set deliberately excludes the `task` (spawn subagent) tool. Prevents unbounded recursion.

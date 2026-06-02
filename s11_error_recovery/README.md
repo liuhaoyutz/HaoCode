@@ -15,6 +15,14 @@ class RecoveryState:
     current_model: str
 ```
 
+Notes:
+1. LLM calls are wrapped in the `with_retry` function, which handles two error types during LLM invocation:
+   - **429 (Rate Limit)**: The client is sending too many requests, exceeding account limits (e.g., requests per minute RPM or tokens per minute TPM).
+   - **529 (Overloaded)**: The server is under heavy load and temporarily unable to process the request.
+   For both errors, `retry_delay` calculates a wait duration before retrying, up to 10 retries. For 529 errors specifically, if the count exceeds 3, the system switches to a fallback model.
+2. **Prompt too long errors**: `reactive_compact` is called, keeping only the last 5 messages. Only one attempt is made per conversation.
+3. **max_tokens errors**: The LLM was cut off before finishing its output, having reached the max token limit. The default `max_tokens` is 8000. Upon encountering this error, `max_tokens` is set to 64000 and one more attempt is made. If the error still occurs, a `CONTINUATION_PROMPT` is injected asking the LLM to continue from where it left off, up to 3 continuations.
+
 ## Recovery Strategies
 
 - **429 (Rate Limit)**: Exponential backoff with jitter (`base * 2^attempt + random`). Retry up to 3 times.

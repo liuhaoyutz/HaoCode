@@ -2,7 +2,7 @@
 
 ## What It Teaches
 
-The core pattern of every AI coding agent. Everything else in this project is built on top of this loop.
+The core loop of every AI coding agent. Everything else in this project is built on top of this loop.
 
 ## Key Design: The Agent Loop
 
@@ -20,6 +20,13 @@ while True:
 ```
 
 The model is given tools (functions it can call). When the model decides to use a tool, the agent executes it and feeds the result back into the conversation. This repeats until the model produces a text response instead of another tool call.
+
+In the s01 code specifically, the LLM returns a command to execute, such as `ls -l`. The harness executes it via the following statement in the `run_bash` function:
+
+```python
+        r = subprocess.run(command, shell=True, cwd=os.getcwd(),
+                           capture_output=True, text=True, timeout=120)
+```
 
 ## Design Decisions
 

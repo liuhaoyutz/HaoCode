@@ -19,6 +19,20 @@
 
 模型自己决定创建哪些任务以及何时更新它们的状态。系统只提供机制和偶尔的提醒。
 
+注意：
+1、系统提示词里要求处理多阶段任务时，使用todo_write工具辅助理清任务进度。
+2、每个任务必须有 content（任务描述）和 status（状态）。status 必须是三个预定义值（pending, in_progress, completed）之一。
+示例：
+todos = [
+    {"content": "分析代码", "status": "pending"},
+    {"content": "实现功能", "status": "in_progress"},
+    {"content": "编写测试", "status": "completed"}
+]
+3、工具函数run_todo_write的作用是：
+创建/更新任务列表（各个任务的content和status都是由LLM决定并返回的）；
+持久化存储todos到.tasks/current_todos.json；
+并可视化显示当前所有任务及其状态。
+
 ## 设计决策
 
 - **唠叨提醒**：每经过 N 轮没有 `todo_write` 调用，系统就向对话中注入一条提醒消息。这防止智能体忘记更新计划。
